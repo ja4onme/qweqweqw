@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To'y Taklifi - Shahruzjon va Zaxrobonu</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Cormorant Garamond', serif;
+            background: #fff;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            transition: opacity 2s ease;
+        }
+
+        /* Oxirgi animatsiyali xabar */
+        .invitation-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 22px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 2s ease;
+        }
+
+        .invitation-message.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Markazdagi tugma */
+        .start-music-btn {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 20px 40px;
+            font-size: 22px;
+            border: 2px solid #000;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.6); /* shaffoflik */
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+
+        .start-music-btn:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Yo‘qolish animatsiyasi */
+        .fade-out {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.9);
+            transition: all 0.8s ease;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Asosiy taklifnoma -->
+    <div class="container" id="mainInvitation">
+
+        <div class="monogram">
+            <span class="monogram-text">SHZ</span>
+        </div>
+
+        <div class="names">
+            <div class="name">Shahruzjon</div>
+            <div class="ampersand">&</div>
+            <div class="name">Zaxrobonu</div>
+        </div>
+
+        <div class="invitation-text">
+            <p>Приглашаем Вас на торжество,</p>
+            <p>посвященное созданию нашей</p>
+            <p>семьи</p>
+        </div>
+
+        <div class="date-info">
+            <div class="date-container">
+                <div class="date-item">Октябрь</div>
+                <div class="date-day">05</div>
+                <div class="date-item">18:00</div>
+            </div>
+            <div class="date-year">2025</div>
+        </div>
+
+        <div class="location">
+            <p class="venue">Ресторан «Royal Hall»</p>
+            <p>большой</p>
+        </div>
+    </div>
+
+    <!-- Keyingi chiqadigan matn -->
+    <div class="invitation-message" id="invitationMessage">
+        <p>Hurmatli dasturxonimizning aziz mehmoni bo'lishga taklif etamiz.</p>
+        <p>Hurmat va ehtirom bilan</p>
+        <p><strong>Xamidov va Musinovlar oilasi</strong></p>
+    </div>
+
+    <!-- Markazdagi tugma -->
+    <button id="startMusicBtn" class="start-music-btn">▶</button>
+
+    <!-- Audio element -->
+    <audio id="backgroundMusic" loop>
+        <source src="./music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById('backgroundMusic');
+        const startBtn = document.getElementById('startMusicBtn');
+
+        // Tugmani bosganda musiqa yoqiladi
+        startBtn.addEventListener('click', function () {
+            music.play().then(() => {
+                // tugma asta yo‘qoladi
+                startBtn.classList.add('fade-out');
+                setTimeout(() => startBtn.style.display = 'none', 800);
+            }).catch(err => {
+                console.log("Musiqa boshlanmadi:", err);
+            });
+        });
+
+        // 10 soniyadan keyin asosiy blok yo‘qoladi, yangi chiqadi
+        window.addEventListener("load", function() {
+            setTimeout(() => {
+                document.getElementById("mainInvitation").style.opacity = "0";
+
+                setTimeout(() => {
+                    document.getElementById("mainInvitation").style.display = "none";
+                    document.getElementById("invitationMessage").classList.add("show");
+                }, 2000); // fade-out tugaguncha kutish
+            }, 15000);
+        });
+    </script>
+</body>
+</html>
